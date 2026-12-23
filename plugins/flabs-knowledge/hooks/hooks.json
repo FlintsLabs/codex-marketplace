@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('node:path').join(process.env.PLUGIN_ROOT,'hooks','run.cjs'))\"",
+            "timeout": 30,
+            "statusMessage": "Check FlintsLabs knowledge profile"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('node:path').join(process.env.PLUGIN_ROOT,'hooks','run.cjs'))\"",
+            "timeout": 30,
+            "statusMessage": "Check queued FlintsLabs notes"
+          }
+        ]
+      }
+    ]
+  }
+}

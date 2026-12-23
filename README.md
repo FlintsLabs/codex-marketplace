@@ -48,3 +48,14 @@ description: Use when ...
 ```
 
 Keep skill names lowercase kebab-case and write descriptions that clearly describe when Codex should use the skill.
+
+## Personal knowledge vaults
+
+Install [flabs-knowledge](plugins/flabs-knowledge/README.md) separately to search your own Git notes, keep local drafts and optionally sync with a private GitHub repository. No account with the marketplace publisher is needed.
+
+```sh
+codex plugin marketplace upgrade flintslabs
+codex plugin add flabs-knowledge@flintslabs
+```
+
+Open a new session and ask the Global Knowledge skill to set up your vault. For a first installation, add the marketplace using the Install command above. Each plugin has its own version and release cycle.
