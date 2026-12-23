@@ -2,11 +2,28 @@
 
 Shared Codex plugin marketplace for FlintsLabs skills.
 
+## Reference Only
+
+All FlintsLabs plugins follow the [Reference Only standard](AGENTS.md). Keep third-party work upstream. Store links and compatibility notes here. Review integrations separately before use.
+
+## FlintsLabs Design
+
+[FlintsLabs Design](plugins/flintslabs-design/README.md) adds UX/UI reviews and ten Motion Playground patterns. It runs without third-party plugins.
+
+With the marketplace already configured, run `codex plugin marketplace upgrade flintslabs`, then `codex plugin add flintslabs-design@flintslabs`. Start a new thread to use the skills.
+
 ## Structure
 
 ```text
 .agents/plugins/marketplace.json
 plugins/
+  flintslabs-design/
+    plugin.json
+    skills/
+    references/
+  flabs-knowledge/
+    plugin.json
+    skills/
   flintslabs-skills/
     .codex-plugin/plugin.json
     skills/

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "flintslabs-design",
+  "version": "1.0.0",
+  "description": "Plan and review interfaces, then adapt Motion Playground patterns to real application states.",
+  "author": {
+    "name": "FlintsLabs"
+  },
+  "repository": "https://github.com/FlintsLabs/codex-marketplace",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "FlintsLabs Design",
+        "shortDescription": "UX/UI workflows and ten motion patterns",
+        "longDescription": "Review a user flow, plan a screen or implement targeted UI changes. Choose accessible motion from ten FlintsLabs examples using the existing project stack.",
+        "developerName": "FlintsLabs",
+        "category": "Design",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Review this dashboard for usability without editing code.",
+          "ปรับปุ่มบันทึกตาม Motion Playground 03 ให้แสดงผลจากสถานะจริง"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "01",
+    "name": "Prism Deck",
+    "when": "Reveal related cards in a deck.",
+    "demoMs": 1450,
+    "demoCurve": "smooth",
+    "reduced": "Show the complete arrangement.",
+    "check": "Check clipping and focus order at narrow widths.",
+    "inspiration": "https://motionsites.ai/templates/free"
+  },
+  {
+    "id": "02",
+    "name": "Orbit Loader",
+    "when": "Wait for work with unknown progress.",
+    "demoMs": 1600,
+    "demoCurve": "linear",
+    "reduced": "Show a static busy label.",
+    "check": "End on success, cancel or failure. Avoid flashing on fast responses.",
+    "inspiration": "https://60fps.design/"
+  },
+  {
+    "id": "03",
+    "name": "Save Progress",
+    "when": "Submit a change or upload.",
+    "demoMs": 1850,
+    "demoCurve": "linear",
+    "reduced": "Show actual progress or text status.",
+    "check": "Simulate double submit, rejection and retry. Confirm only after success.",
+    "inspiration": "https://designspells.com/?tag=button"
+  },
+  {
+    "id": "04",
+    "name": "Glide Tabs",
+    "when": "Move between peer views.",
+    "demoMs": 850,
+    "demoCurve": "out",
+    "reduced": "Switch the selected indicator immediately.",
+    "check": "Reverse quickly across unequal labels and verify arrow-key selection.",
+    "inspiration": "https://designspells.com/?tag=interaction"
+  },
+  {
+    "id": "05",
+    "name": "Liquid Like",
+    "when": "Toggle a favorite.",
+    "demoMs": 1250,
+    "demoCurve": "smooth",
+    "reduced": "Switch icon fill and accessible pressed state instantly.",
+    "check": "Test rapid toggles and a rejected update.",
+    "inspiration": "https://designspells.com/?tag=button"
+  },
+  {
+    "id": "06",
+    "name": "Search Morph",
+    "when": "Expand a compact search control.",
+    "demoMs": 1350,
+    "demoCurve": "out",
+    "reduced": "Display the input without expansion.",
+    "check": "Test Escape, restored focus and preserved query text.",
+    "inspiration": "https://designspells.com/spells/day-highlight-morphs-into-the-search-bar-in-one-year"
+  },
+  {
+    "id": "07",
+    "name": "Signal Bars",
+    "when": "Reveal comparable values in a chart.",
+    "demoMs": 1300,
+    "demoCurve": "smooth",
+    "reduced": "Render final bars and numeric labels.",
+    "check": "Check zero, missing values and rapid filter changes.",
+    "inspiration": "https://60fps.design/snippets/comparison-bars-rise-animation"
+  },
+  {
+    "id": "08",
+    "name": "Route Trace",
+    "when": "Explain ordered stops in a route.",
+    "demoMs": 2200,
+    "demoCurve": "smooth",
+    "reduced": "Show the entire route with numbered stops.",
+    "check": "Verify stop order and cancel drawing when the plan changes.",
+    "inspiration": "https://motionsites.ai/design/vineyard-ops"
+  },
+  {
+    "id": "09",
+    "name": "Daybreak",
+    "when": "Indicate a binary setting.",
+    "demoMs": 1150,
+    "demoCurve": "smooth",
+    "reduced": "Use a static checked state and text.",
+    "check": "Verify keyboard toggling and saved state after refresh.",
+    "inspiration": "https://designspells.com/?tag=interaction"
+  },
+  {
+    "id": "10",
+    "name": "Type Cascade",
+    "when": "Introduce a short display headline.",
+    "demoMs": 1450,
+    "demoCurve": "linear",
+    "reduced": "Display complete text immediately.",
+    "check": "Keep the heading readable once by assistive technology and preserve Thai grapheme clusters.",
+    "inspiration": "https://prompt-motion.com/templates/showreel"
+  }
+]
