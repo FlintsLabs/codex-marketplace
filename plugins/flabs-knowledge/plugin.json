@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "flabs-knowledge",
-  "version": "1.1.0",
-  "description": "Search local Git notes with citations, save drafts and sync reviewed commits to your private GitHub repository.",
+  "version": "1.2.0",
+  "description": "Search personal, shared, team and organization knowledge. Review selected excerpts locally and propose changes to private GitHub repositories.",
   "author": {
     "name": "FlintsLabs"
   },
@@ -12,8 +12,8 @@
       "hooks": "./hooks/hooks.json",
       "interface": {
         "displayName": "FlintsLabs Knowledge",
-        "shortDescription": "Search and maintain your own knowledge vault",
-        "longDescription": "Find evidence in your local Git vault. Save local drafts on request and optionally sync approved Markdown commits to your own private GitHub repository.",
+        "shortDescription": "Search and share knowledge across your vaults",
+        "longDescription": "Search registered vaults with source lines. Keep personal notes local by default, review excerpts before sharing and propose team or organization updates through pull requests.",
         "developerName": "FlintsLabs",
         "category": "Productivity",
         "capabilities": [
@@ -21,8 +21,9 @@
           "Write"
         ],
         "defaultPrompt": [
-          "Help me set up my own knowledge vault.",
-          "ค้นในคลังความรู้ของฉัน พร้อมอ้างอิงไฟล์และบรรทัด"
+          "Set up my personal knowledge vault.",
+          "ค้นทุกคลังที่ฉันมีสิทธิ์ พร้อมแยกมาตรฐานองค์กรออกจากบันทึกส่วนตัว",
+          "Preview an excerpt for my team without publishing it."
         ]
       }
     }

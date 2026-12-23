@@ -1,4 +1,4 @@
 interface:
   display_name: "Global Knowledge"
-  short_description: "Set up, search and maintain your own knowledge vault"
+  short_description: "Search vaults and review knowledge before sharing"
   default_prompt: "Use $global-knowledge to search my vault, cite the source lines and flag anything that needs rechecking."

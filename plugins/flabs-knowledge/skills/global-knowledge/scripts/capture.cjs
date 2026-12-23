@@ -5,7 +5,6 @@ const crypto = require('node:crypto');
 const { config } = require('./vault.cjs');
 const { sensitive } = require('./sync.cjs');
 
-const inbox = path.join(config, 'inbox');
 const digest = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 24);
 function validate(data) {
   const required = ['title', 'scope', 'subject', 'finding', 'evidence', 'status'];
@@ -33,7 +32,8 @@ function validate(data) {
   if (text.length > 12000 || sensitive.test(Object.values(data).join('\n')))
     throw Error('Review oversized or possibly sensitive draft locally.');
 }
-function save(data, session) {
+function save(data, session, state = config) {
+  const inbox = path.join(state, 'inbox');
   validate(data);
   fs.mkdirSync(inbox, { recursive: true, mode: 0o700 });
   const body = JSON.stringify(data, Object.keys(data).sort(), 2) + '\n';
@@ -45,7 +45,8 @@ function save(data, session) {
   }
   return file;
 }
-function check(session) {
+function check(session, state = config) {
+  const inbox = path.join(state, 'inbox');
   if (!session || !fs.existsSync(inbox)) return 0;
   const prefix = digest(session) + '-';
   const files = fs

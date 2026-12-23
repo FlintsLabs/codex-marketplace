@@ -4,16 +4,16 @@ const path = require('node:path');
 const { config, invoke } = require('./vault.cjs');
 const sensitive =
   /(?:-----BEGIN [^-]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|sk-|xox[baprs]-|AKIA)[\w-]{12,}|(?:password|api[ _-]?key|access[ _-]?token|secret)\s*[:=]\s*\S+|authorization:\s*bearer\s+\S+|https?:\/\/[^/\s]+:[^/\s]+@)/i;
-const { load, queueFile, required, binding } = require('./profile.cjs');
+const { allow, approval, load, queueFile, required, binding } = require('./profile.cjs');
 
 // An explicit connect pins the numeric ID as well as the name. Check both
 // effective Git destinations again before contacting the selected repository.
-function identity(
-  db,
-  selection,
-  lookup = (name) =>
-    JSON.parse(invoke(db.root, 'gh', ['api', '--hostname', 'github.com', 'repos/' + name], null, 8000)),
-) {
+function metadata(name, root = config) {
+  return JSON.parse(
+    invoke(root, 'gh', ['api', '--hostname', 'github.com', 'repos/' + name], null, 8000),
+  );
+}
+function identity(db, selection, lookup = (name) => metadata(name, db.root), permission) {
   const name = typeof selection === 'string' ? selection : selection?.repository;
   if (
     typeof name !== 'string' ||
@@ -42,10 +42,16 @@ function identity(
       (info.id !== selection.repositoryId || info.default_branch !== selection.branch))
   )
     throw Error('Private repository identity or branch changed. Sync stopped.');
+  if (permission && info.permissions?.[permission] !== true) throw Error('GitHub access unavailable.');
   return { repository: info.full_name, repositoryId: info.id, branch: info.default_branch };
 }
-function gitHub(db) {
-  return identity(db, required(db));
+function gitHub(db, permission) {
+  return identity(
+    db,
+    required(db),
+    undefined,
+    permission || (db.state && db.state !== config ? 'pull' : undefined),
+  );
 }
 function clean(db, branch) {
   if (
@@ -99,10 +105,11 @@ function review(db, sha, branch) {
   return parent;
 }
 function queue(db, sha) {
+  allow(db, true);
   const pin = binding(db);
   const parent = review(db, sha, pin?.branch || 'main');
   fs.writeFileSync(
-    queueFile,
+    approval(db),
     JSON.stringify({ root: db.root, sha, parent, repositoryId: pin?.repositoryId ?? null }),
     { flag: 'wx', mode: 0o600 },
   );
@@ -129,7 +136,8 @@ function pull(db, verify = gitHub) {
   return 'Updated ' + next.slice(0, 12);
 }
 function push(db, verify = gitHub) {
-  const item = load(queueFile, null);
+  allow(db, true);
+  const item = load(approval(db), null);
   if (!item) return 'Nothing queued';
   const pin = binding(db);
   const branch = pin?.branch || 'main';
@@ -139,7 +147,8 @@ function push(db, verify = gitHub) {
     item.parent !== review(db, item.sha, branch)
   )
     throw Error('Approval does not match this checkout.');
-  verify(db);
+  if (verify === gitHub && db.state && db.state !== config) gitHub(db, 'push');
+  else verify(db);
   const remote = db.text('ls-remote', '--exit-code', 'origin', 'refs/heads/' + branch).split(/\s/)[0];
   if (remote !== item.sha) {
     if (remote !== item.parent) throw Error('Remote changed. Reconcile before reapproval.');
@@ -151,11 +160,11 @@ function push(db, verify = gitHub) {
       item.sha + ':refs/heads/' + branch,
     ]);
   }
-  fs.unlinkSync(queueFile);
+  fs.unlinkSync(approval(db));
   return 'Published ' + item.sha.slice(0, 12);
 }
-function locked(fn) {
-  const lock = path.join(config, 'sync.lock');
+function locked(fn, db) {
+  const lock = path.join(db?.state || config, 'sync.lock');
   fs.mkdirSync(lock);
   const pid = path.join(lock, 'pid');
   try {
@@ -166,4 +175,50 @@ function locked(fn) {
     fs.rmdirSync(lock);
   }
 }
-module.exports = { identity, sensitive, queueFile, queue, push, pull, locked, gitHub };
+// Push a reviewed, single-commit topic branch only. Never merge automatically.
+function propose(db, sha) {
+  allow(db);
+  const pin = gitHub(db, 'push');
+  const branch = db.text('symbolic-ref', '--short', 'HEAD');
+  if (branch === pin.branch) throw Error('Create a separate proposal branch first.');
+  const parent = review(db, sha, branch);
+  const head = 'knowledge/' + sha;
+  if (head === pin.branch) throw Error('Invalid proposal branch.');
+  const tip = db.text('ls-remote', '--exit-code', 'origin', 'refs/heads/' + pin.branch).split(/\s/)[0];
+  if (tip !== parent) throw Error('Remote changed. Review one commit on the current remote base.');
+  db.git(['push', '--no-follow-tags', '--recurse-submodules=no', 'origin', sha + ':refs/heads/' + head]);
+  try {
+    const created = JSON.parse(
+      invoke(
+        db.root,
+        'gh',
+        [
+          'api',
+          '--hostname',
+          'github.com',
+          '--method',
+          'POST',
+          'repos/' + pin.repository + '/pulls',
+          '--input',
+          '-',
+        ],
+        JSON.stringify({ title: 'Review knowledge update ' + sha.slice(0, 12), head, base: pin.branch }),
+      ),
+    );
+    return { number: created.number, url: created.html_url, branch: head };
+  } catch {
+    throw Error('Branch ' + head + ' was pushed. Check GitHub for an open PR before retrying.');
+  }
+}
+module.exports = {
+  metadata,
+  propose,
+  identity,
+  sensitive,
+  queueFile,
+  queue,
+  push,
+  pull,
+  locked,
+  gitHub,
+};

@@ -49,9 +49,9 @@ description: Use when ...
 
 Keep skill names lowercase kebab-case and write descriptions that clearly describe when Codex should use the skill.
 
-## Personal knowledge vaults
+## Personal, shared, team and organization knowledge
 
-Install [flabs-knowledge](plugins/flabs-knowledge/README.md) separately to search your own Git notes, keep local drafts and optionally sync with a private GitHub repository. No account with the marketplace publisher is needed.
+Install [flabs-knowledge](plugins/flabs-knowledge/README.md) separately to search across Git vaults, review selected excerpts and submit proposals to private GitHub repositories. [Set up multiple vaults](plugins/flabs-knowledge/README.md#multiple-vaults). No account with the marketplace publisher is needed.
 
 ```sh
 codex plugin marketplace upgrade flintslabs

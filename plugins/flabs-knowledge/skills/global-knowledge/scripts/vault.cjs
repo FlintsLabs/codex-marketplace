@@ -14,7 +14,15 @@ function profile() {
   return { root: fs.realpathSync(vault), directory: directoryName(knowledgeDirectory) };
 }
 
+let deadline;
+function setDeadline(value) {
+  deadline = value;
+}
 function invoke(root, exe, args, input, timeout = 8000) {
+  if (deadline) {
+    timeout = Math.min(timeout, deadline - Date.now());
+    if (timeout < 100) throw Error('Hook deadline reached. Use manual sync.');
+  }
   const env = {
     ...process.env,
     GIT_TERMINAL_PROMPT: '0',
@@ -79,7 +87,7 @@ function repo(root, directory = 'Knowledge') {
 // Read only regular Markdown blobs at one immutable revision. No local drafts,
 // .obsidian, symlink targets, filters or files from other projects.
 function notes(db, only) {
-  const rev = db.text('rev-parse', '--verify', 'HEAD');
+  const rev = db.text('rev-parse', '--verify', db.revisionRef || 'HEAD');
   const rows = db
     .git(['ls-tree', '-rzl', rev, '--', db.directory + '/'])
     .toString()
@@ -180,4 +188,4 @@ function rank(items, query, archive = false) {
   return hits.sort((a, b) => b.score - a.score || a.path.localeCompare(b.path, 'en')).slice(0, 5);
 }
 
-module.exports = { config, directoryName, profile, invoke, repo, notes, rank };
+module.exports = { setDeadline, config, directoryName, profile, invoke, repo, notes, rank };
