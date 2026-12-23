@@ -120,6 +120,6 @@ test('the marketplace installs a portable plugin with its hook and skill', () =>
   assert.deepEqual(Object.keys(hooks.hooks), ['SessionStart', 'Stop']);
   assert.match(
     fs.readFileSync(path.join(scripts, '../SKILL.md'), 'utf8'),
-    /^---\nname: global-knowledge\n/,
+    /^---\r?\nname: global-knowledge\r?\n/,
   );
 });
